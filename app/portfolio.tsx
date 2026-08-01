@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const navItems = ["Home", "About", "Education", "Skills", "Projects", "Experience", "Certifications", "Contact"];
 
@@ -191,7 +192,14 @@ export default function Portfolio() {
           <div className="hero-portrait reveal visible">
             <div className="portrait-halo" />
             <div className="portrait-frame">
-              <img src="/tejaswini-profile.png" alt="Kumbha Sai Lakshmi Tejaswini outdoors, smiling at the camera" />
+              <Image
+                src="/tejaswini-profile.png"
+                alt="Kumbha Sai Lakshmi Tejaswini outdoors, smiling at the camera"
+                width={1365}
+                height={2048}
+                sizes="(max-width: 760px) 91vw, 410px"
+                priority
+              />
               <div className="portrait-label"><span>Based in India</span><strong>CSE · VIT-AP</strong></div>
             </div>
             <div className="floating-code code-one">&lt;build /&gt;</div>
