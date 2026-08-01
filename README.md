@@ -18,18 +18,18 @@ npm run lint
 npm test
 ```
 
-`npm test` creates the production build and verifies the rendered portfolio content, metadata, links, resume, profile photo, and absence of a contact form.
+`npm test` creates the production build and verifies the portfolio content, metadata, links, resume, profile photo, and absence of a contact form.
 
 ## Deployment
 
-The project uses vinext and produces a Cloudflare Worker-compatible build in `dist/`.
+The project uses Next.js and is configured for Vercel deployment.
 
 ```bash
 npm run build
 npm run start
 ```
 
-The deployed portfolio is available at [tejaswini-fullstack-portfolio.kumbhasailakshmiteja.chatgpt.site](https://tejaswini-fullstack-portfolio.kumbhasailakshmiteja.chatgpt.site/).
+Import the GitHub repository into Vercel and keep the default Next.js settings. No environment variables are required; social metadata automatically uses the production Vercel hostname.
 
 ## Main files
 

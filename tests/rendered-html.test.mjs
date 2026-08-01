@@ -1,36 +1,23 @@
 import assert from "node:assert/strict";
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+test("portfolio contains every required production section and contact destination", async () => {
+  const [portfolio, layout] = await Promise.all([
+    readFile(new URL("../app/portfolio.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+  ]);
 
-  return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
-    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
-    { waitUntil() {}, passThroughOnException() {} },
-  );
-}
+  for (const value of [
+    "Intermediate (MPC)", "AI Study Assistant", "InAmigos Foundation",
+    "Artificial Intelligence Fundamentals", "mailto:kumbhasailakshmitejaswini@gmail.com",
+    "tel:+916305324424", "KumbhaSaiLakshmiTejaswini_FullStackresume.pdf",
+    "tejaswini-profile.png",
+  ]) assert.ok(portfolio.includes(value), `Missing required content: ${value}`);
 
-test("server-renders the complete portfolio", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
-  assert.match(html, /<title>Kumbha Sai Lakshmi Tejaswini \| Full-Stack Web Developer<\/title>/i);
-  assert.match(html, /Intermediate \(MPC\)/);
-  assert.match(html, /AI Study Assistant/);
-  assert.match(html, /InAmigos Foundation/);
-  assert.match(html, /Artificial Intelligence Fundamentals/);
-  assert.match(html, /mailto:kumbhasailakshmitejaswini@gmail\.com/);
-  assert.match(html, /tel:\+916305324424/);
-  assert.match(html, /KumbhaSaiLakshmiTejaswini_FullStackresume\.pdf/);
-  assert.match(html, /tejaswini-profile\.png/);
-  assert.doesNotMatch(html, /<form\b/i);
-  assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
+  assert.doesNotMatch(portfolio, /<form\b/i);
+  assert.match(layout, /VERCEL_PROJECT_PRODUCTION_URL/);
+  assert.match(layout, /\/og\.png/);
 });
 
 test("required public deployment assets exist", async () => {

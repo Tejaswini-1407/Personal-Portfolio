@@ -5,8 +5,16 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
+const deploymentHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  process.env.VERCEL_URL ??
+  "localhost:3000";
+const siteUrl = deploymentHost.startsWith("http")
+  ? deploymentHost
+  : `https://${deploymentHost}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tejaswini-fullstack-portfolio.kumbhasailakshmiteja.chatgpt.site"),
+  metadataBase: new URL(siteUrl),
   title: "Kumbha Sai Lakshmi Tejaswini | Full-Stack Web Developer",
   description:
     "Portfolio of Kumbha Sai Lakshmi Tejaswini, a Computer Science student and aspiring full-stack web developer building AI-powered applications and thoughtful web experiences.",
