@@ -174,8 +174,8 @@ An Arduino-based system created for real-time health monitoring, with sensor inf
 
 | Category | Technologies |
 | --- | --- |
-| Framework | Next.js 16 |
-| UI Library | React 19 |
+| Framework | Next.js |
+| UI Library | React |
 | Styling | CSS and Tailwind CSS tooling |
 | Language | TypeScript |
 | Image Optimization | Next.js Image |
